@@ -1,6 +1,6 @@
 # CircuITS: Probabilistic Circuits for Irregular Multivariate Time Series Forecasting
 
-This repository contains the official PyTorch implementation of the paper **"Probabilistic Circuits for Irregular Multivariate Time Series Forecasting"**.
+This repository contains the official PyTorch implementation of the paper **"Probabilistic Circuits for Irregular Multivariate Time Series Forecasting"**, accepted at **NeurIPS 2026** [arXiv](https://arxiv.org/abs/2604.27814)).
 
 ![CircuITS](img/circuits.png)
 
@@ -97,3 +97,15 @@ Each record is cut into windows of 4000 ms with a stride of 4000 ms. That window
 
 Values of at least 100 are read as milliseconds directly, everything below is converted with 48 units = 4000 ms. The splits are made over records, so no window of a test record leaks into training. Fold 0 reproduces the split of PyOmniTS exactly (949 / 193 / 218 windows), the other folds shuffle the records. Unlike PyOmniTS, the 12 channels are standardized (as for the other datasets here); pass `normalize_values=False` to `tsdm.tasks.HumanActivity` to keep the raw coordinates.
 
+## Citation
+
+If you find this work useful, please cite our paper:
+
+```bibtex
+@inproceedings{kloetergens2026circuits,
+  title     = {Probabilistic Circuits for Irregular Multivariate Time Series Forecasting},
+  author    = {Kl{\"o}tergens, Christian and Schmidt-Thieme, Lars and Yalavarthi, Vijaya Krishna},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2026}
+}
+```
